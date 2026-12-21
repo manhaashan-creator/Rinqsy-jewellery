@@ -1,0 +1,31 @@
+{
+  "name": "rinqsy-jewellery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rinqsy Jewellery e-commerce website",
+  "main": "backend/server.js",
+  "scripts": {
+    "generate:knowledge": "node backend/generate-chat-knowledge.js",
+    "prestart": "npm run generate:knowledge",
+    "start": "node backend/server.js",
+    "predev": "npm run generate:knowledge",
+    "dev": "nodemon backend/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.13.6",
+    "morgan": "^1.10.0",
+    "nodemailer": "^10.6.8"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}

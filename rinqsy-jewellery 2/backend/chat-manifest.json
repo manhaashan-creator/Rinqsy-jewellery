@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-12-21T10:24:03.936Z",
+  "pages": [
+    {
+      "title": "About Rinqsy | Rinqsy Jewellery",
+      "path": "/about.html"
+    },
+    {
+      "title": "My Account | Rinqsy Jewellery",
+      "path": "/account.html"
+    },
+    {
+      "title": "Best Sellers | Rinqsy Jewellery",
+      "path": "/best-sellers.html"
+    },
+    {
+      "title": "Bracelets Collection | Rinqsy Jewellery",
+      "path": "/bracelets.html"
+    },
+    {
+      "title": "Shopping Bag | Rinqsy Jewellery",
+      "path": "/cart.html"
+    },
+    {
+      "title": "Checkout | Rinqsy Jewellery",
+      "path": "/checkout.html"
+    },
+    {
+      "title": "Contact Us | Rinqsy Jewellery",
+      "path": "/contact.html"
+    },
+    {
+      "title": "Earrings Collection | Rinqsy Jewellery",
+      "path": "/earrings.html"
+    },
+    {
+      "title": "Frequently Asked Questions | Rinqsy Jewellery",
+      "path": "/faq.html"
+    },
+    {
+      "title": "Home | Rinqsy Jewellery",
+      "path": "/index.html"
+    },
+    {
+      "title": "Jewellery | Rinqsy Jewellery",
+      "path": "/jewellery.html"
+    },
+    {
+      "title": "Customer Login | Rinqsy Jewellery",
+      "path": "/login.html"
+    },
+    {
+      "title": "Necklaces Collection | Rinqsy Jewellery",
+      "path": "/necklaces.html"
+    },
+    {
+      "title": "New Arrivals | Rinqsy Jewellery",
+      "path": "/new-arrivals.html"
+    },
+    {
+      "title": "Cookie Policy | Rinqsy Jewellery",
+      "path": "/policies/cookie-policy.html"
+    },
+    {
+      "title": "Privacy Policy | Rinqsy Jewellery",
+      "path": "/policies/privacy-policy.html"
+    },
+    {
+      "title": "Refund & Exchange Policy | Rinqsy Jewellery",
+      "path": "/policies/return-policy.html"
+    },
+    {
+      "title": "Shipping Policy | Rinqsy Jewellery",
+      "path": "/policies/shipping-policy.html"
+    },
+    {
+      "title": "Terms & Conditions | Rinqsy Jewellery",
+      "path": "/policies/terms.html"
+    },
+    {
+      "title": "Product Details | Rinqsy Jewellery",
+      "path": "/product-details.html"
+    },
+    {
+      "title": "Create Account | Rinqsy Jewellery",
+      "path": "/register.html"
+    },
+    {
+      "title": "Rings Collection | Rinqsy Jewellery",
+      "path": "/rings.html"
+    },
+    {
+      "title": "Sale | Rinqsy Jewellery",
+      "path": "/sale.html"
+    },
+    {
+      "title": "Shop All Collections | Rinqsy Jewellery",
+      "path": "/shop.html"
+    },
+    {
+      "title": "Luxury Watches | Rinqsy Jewellery",
+      "path": "/watches.html"
+    },
+    {
+      "title": "Your Wishlist | Rinqsy Jewellery",
+      "path": "/wishlist.html"
+    }
+  ]
+}

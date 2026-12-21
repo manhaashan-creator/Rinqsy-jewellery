@@ -1,0 +1,76 @@
+:root {
+    --brand-background: #fff;
+    --cream: #fbf7f2;
+}
+
+body {
+    background: var(--brand-background);
+}
+
+.footer-logo {
+    background: transparent;
+}
+
+.site-header {
+    background: rgba(255, 255, 255, 0.96);
+}
+
+.product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.category-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 54px) / 4);
+    gap: 18px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-bottom: 12px;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--gold) var(--line);
+    scrollbar-width: thin;
+}
+
+.category-card {
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+.cat-earrings {
+    background-image: url('https://images.unsplash.com/photo-1679590988891-2357406aca80?auto=format&fit=crop&w=700&q=80');
+}
+
+.cat-necklaces {
+    background-image: url('https://images.unsplash.com/photo-1727947074642-0bd47ef70b58?auto=format&fit=crop&w=700&q=80');
+}
+
+.cat-bracelets {
+    background-image: url('https://images.unsplash.com/photo-1626784215013-13322cb0e471?auto=format&fit=crop&w=700&q=80');
+}
+
+.cat-rings {
+    background-image: url('https://images.unsplash.com/photo-1727784635908-6170c6681448?auto=format&fit=crop&w=700&q=80');
+}
+
+.cat-watches {
+    background-image: url('https://images.unsplash.com/photo-1623998021661-dc7555b2213d?auto=format&fit=crop&w=700&q=80');
+}
+
+@media (max-width: 900px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .category-grid {
+        grid-template-columns: none;
+        grid-auto-columns: calc((100% - 18px) / 2);
+    }
+}
+
+@media (max-width: 650px) {
+    .category-grid {
+        grid-auto-columns: clamp(180px, 72vw, 260px);
+        gap: 10px;
+    }
+}

@@ -1,0 +1,41 @@
+WEBSITE DESCRIPTION:
+Rinqsy Jewellery is an online artificial jewellery and watch boutique. The store presents earrings, necklaces, bracelets, rings, and watches for customers in Pakistan.
+
+AUDIENCE:
+The store owner has confirmed that Rinqsy is intended for adults aged 18 and over. The chatbot requires users to confirm that they are at least 18 before sending a message. This is a self-declaration, not identity or age verification.
+
+HOW TO USE THE WEBSITE:
+- Browse collections from the Home, Jewellery, Watches, Sale, New Arrival, and category pages. The shop page supports product search and price/name sorting.
+- Add products to the bag, review quantities and totals in the cart, then enter delivery details at checkout.
+- Customer accounts can be created and used to sign in. The account page does not currently display order history.
+- The Contact Us form does not currently deliver messages to a support inbox. For support, use the published support email or phone number instead.
+
+PAYMENT AND DELIVERY:
+- Cash on Delivery is the payment method currently offered.
+- Standard delivery is Rs. 250. Eligible orders with a merchandise subtotal of Rs. 5,000 or more qualify for free delivery.
+- Delivery is available to courier-serviceable locations in Pakistan; serviceability depends on the courier.
+- Product prices and descriptions are extracted from the storefront catalogue. Catalogue availability is not live inventory and must not be promised.
+
+FREQUENTLY ASKED QUESTIONS:
+- Accepted payment method: Cash on Delivery.
+- Standard delivery charge: Rs. 250.
+- Free delivery: eligible merchandise subtotal of Rs. 5,000 or more.
+- Delivery locations: Pakistan locations served by the courier.
+- Order enquiries: email support_rinqsy@gmail.com or call +92 332 2958298.
+
+CONTACT INFORMATION:
+- Address: 111, Block 5, Shah Faisal Colony, Karachi.
+- Email: support_rinqsy@gmail.com.
+- Phone: +92 332 2958298.
+- Published opening hours: not available.
+
+POLICIES:
+- Terms & Conditions: /policies/terms.html. Product descriptions, prices, and availability may change; orders are subject to availability and confirmation.
+- Privacy Policy: /policies/privacy-policy.html. Order, account, contact, and newsletter data is used for store operations as described on the policy page.
+- Refund & Exchange: /policies/return-policy.html. Contact support within 3 days of delivery and obtain approval before returning an item. Personal-choice or size exchanges require the item to be unused, unaltered, tagged, and in original packaging. Customers pay both delivery legs for these exchanges. Cash refunds are not available. Damage or missing-item claims require an unboxing video. Support reviews faulty, damaged, missing, or different-item issues and confirms any resolution.
+
+AI CHAT:
+- This informational assistant uses Google Gemini to generate replies from the public site knowledge and the current chat context.
+- Do not request or accept passwords, payment details, authentication codes, or unnecessary personal information.
+- Do not promise live inventory, order lookup, form submission, or actions that the site does not provide.
+- If an answer is not supported by the website, say so and direct the customer to the published support contact.
