@@ -9,6 +9,12 @@ A responsive multi-page jewellery and luxury watch store built with HTML, CSS, V
 4. Copy `.env.example` to `.env` and set a strong `JWT_SECRET`, MongoDB URI, and SMTP settings for order email notifications.
 5. Run `npm start` and open `http://localhost:5000`.
 
+## Deploy to Vercel
+1. Import the repository in Vercel and set the project **Root Directory** to `rinqsy-jewellery`.
+2. Keep the framework preset as **Other**. The included `vercel.json` serves `frontend/` as static files and routes `/api/*` to the Express function.
+3. Add production environment variables in Vercel, at minimum `MONGODB_URI` (use a hosted MongoDB connection string) and a strong, private `JWT_SECRET`. Add the SMTP and Gemini variables from `.env.example` to enable email and chatbot features.
+4. Deploy. The local MongoDB fallback is not available in Vercel; database-backed storefront features require a reachable hosted MongoDB instance.
+
 The frontend is served by Express. The storefront catalogue is initially sourced from `frontend/js/products.js` and seeded into the `products` collection in MongoDB without overwriting existing stock. The storefront then reads live prices and stock from the database. Orders are saved in the `orders` collection in the `rinqsy_jewellery` database. Open `http://localhost:5000/admin/dashboard.html` and sign in to review orders and manage inventory.
 
 Inventory is deducted atomically per product when a valid COD order is placed. Checkout uses database prices and rejects changed prices or insufficient stock. Cancelling an order before shipment restores its reserved quantities once; shipped orders cannot be cancelled. For a return, set the order status to `Returned`, inspect each returned quantity in the admin dashboard, and select whether it is usable or damaged. Only quantities marked usable are added back to inventory. Stock can also be adjusted by an administrator in the Inventory section of the dashboard.

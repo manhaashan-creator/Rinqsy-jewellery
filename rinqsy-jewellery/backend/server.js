@@ -22,6 +22,9 @@ const connectDB = require('./config/db');
 const app = express();
 
 if (!process.env.JWT_SECRET) {
+    if (process.env.VERCEL) {
+        throw new Error('JWT_SECRET must be configured in the Vercel project environment.');
+    }
     process.env.JWT_SECRET = 'local-preview-only-change-this-secret';
     console.warn('JWT_SECRET is missing. Using a temporary preview secret.');
 }
@@ -96,8 +99,16 @@ app.use(express.static(path.join(__dirname, '../frontend')));
 app.get('*', (req, res) => res.sendFile(path.join(__dirname, '../frontend/index.html')));
 
 const PORT = process.env.PORT || 5000;
-connectDB().finally(() => {
-    app.listen(PORT, () => {
-        console.log(`Rinqsy Jewellery running at http://localhost:${PORT}`);
+if (process.env.VERCEL) {
+    const databaseConnection = connectDB();
+    module.exports = async (req, res) => {
+        await databaseConnection;
+        return app(req, res);
+    };
+} else {
+    connectDB().finally(() => {
+        app.listen(PORT, () => {
+            console.log(`Rinqsy Jewellery running at http://localhost:${PORT}`);
+        });
     });
-});
+}
