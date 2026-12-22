@@ -20,6 +20,7 @@ const mongoose = require('mongoose');
 const connectDB = require('./config/db');
 
 const app = express();
+app.set('trust proxy', 1);
 
 if (!process.env.JWT_SECRET) {
     if (process.env.VERCEL) {
