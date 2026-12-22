@@ -6,16 +6,10 @@ async function connectDB() {
         console.warn('MONGODB_URI is missing. Using the default local Rinqsy database.');
     }
 
-    try {
-        await mongoose.connect(uri, {
-            serverSelectionTimeoutMS: 5000
-        });
-        console.log('MongoDB connected');
-        return true;
-    } catch (error) {
-        console.warn(`MongoDB unavailable: ${error.message}`);
-        console.warn('Storefront preview will continue; database features will be unavailable.');
-        return false;
-    }
+    await mongoose.connect(uri, {
+        serverSelectionTimeoutMS: 5000
+    });
+    console.log('MongoDB connected');
+    return true;
 }
-module.exports=connectDB;
+module.exports = connectDB;

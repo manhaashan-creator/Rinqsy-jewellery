@@ -100,13 +100,33 @@ app.get('*', (req, res) => res.sendFile(path.join(__dirname, '../frontend/index.
 
 const PORT = process.env.PORT || 5000;
 if (process.env.VERCEL) {
-    const databaseConnection = connectDB();
+    let databaseConnection;
+    const waitForDatabase = () => {
+        if (!databaseConnection || mongoose.connection.readyState === 0) {
+            databaseConnection = connectDB().catch(error => {
+                databaseConnection = null;
+                throw error;
+            });
+        }
+        return databaseConnection;
+    };
+
     module.exports = async (req, res) => {
-        await databaseConnection;
+        try {
+            await waitForDatabase();
+        } catch (error) {
+            console.error('MongoDB connection failed:', error);
+            return res.status(503).json({
+                message: 'Database service is unavailable. Start MongoDB and configure MONGODB_URI.'
+            });
+        }
         return app(req, res);
     };
 } else {
-    connectDB().finally(() => {
+    connectDB().catch(error => {
+        console.warn('MongoDB unavailable:', error);
+        console.warn('Storefront preview will continue; database features will be unavailable.');
+    }).finally(() => {
         app.listen(PORT, () => {
             console.log(`Rinqsy Jewellery running at http://localhost:${PORT}`);
         });
