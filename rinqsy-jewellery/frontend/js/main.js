@@ -11,8 +11,36 @@ const cartDialogStyles=document.createElement('link');
 cartDialogStyles.rel='stylesheet';
 cartDialogStyles.href='/css/cart-dialog.css';
 document.head.append(cartDialogStyles);
-if(header){header.className='site-header';header.innerHTML=`<div class="header-inner"><button class="menu-toggle" aria-label="Open navigation">☰</button><a class="brand" href="shop.html"><img src="assets/images/rinqsy-logo.webp" alt="Rinqsy Jewellery official logo"></a><nav class="nav"><a href="index.html">Home</a><a href="new-arrivals.html">New Arrival</a><a href="jewellery.html">Jewellery</a><a href="watches.html">Watches</a><a href="sale.html">Sale</a></nav><div class="header-actions"><a class="icon-link" href="login.html">♙ <span class="account-label">Account</span></a><a class="icon-link" href="wishlist.html">♡ <span class="count" id="wish-count">0</span></a><a class="icon-link" href="cart.html">Bag <span class="count" id="cart-count">0</span></a></div></div>`;
-$('.menu-toggle').addEventListener('click',()=>$('.nav').classList.toggle('open'));}
+if(header){
+    header.className='site-header';
+    header.innerHTML=`<div class="header-inner"><button class="menu-toggle" aria-label="Open navigation">☰</button><a class="brand" href="shop.html"><img src="assets/images/rinqsy-logo.webp" alt="Rinqsy Jewellery official logo"></a><nav class="nav"><a href="index.html">Home</a><a href="new-arrivals.html">New Arrival</a><a href="jewellery.html">Jewellery</a><a href="watches.html">Watches</a><a href="sale.html">Sale</a></nav><div class="header-actions"><a class="icon-link" href="login.html">♙ <span class="account-label">Account</span></a><a class="icon-link" href="wishlist.html">♡ <span class="count" id="wish-count">0</span></a><a class="icon-link" href="cart.html">Bag <span class="count" id="cart-count">0</span></a></div></div>`;
+    const menuToggle=$('.menu-toggle',header), nav=$('.nav',header);
+    nav.id='primary-navigation';
+    menuToggle.type='button';
+    menuToggle.setAttribute('aria-controls',nav.id);
+    menuToggle.setAttribute('aria-expanded','false');
+    const setMenuOpen=isOpen=>{
+        nav.classList.toggle('open',isOpen);
+        menuToggle.setAttribute('aria-expanded',String(isOpen));
+        menuToggle.setAttribute('aria-label',isOpen?'Close navigation':'Open navigation');
+    };
+    menuToggle.addEventListener('click',()=>setMenuOpen(menuToggle.getAttribute('aria-expanded')!=='true'));
+    nav.addEventListener('click',event=>{
+        if(event.target instanceof Element&&event.target.closest('a'))setMenuOpen(false);
+    });
+    document.addEventListener('click',event=>{
+        if(!header.contains(event.target))setMenuOpen(false);
+    });
+    document.addEventListener('keydown',event=>{
+        if(event.key==='Escape'&&menuToggle.getAttribute('aria-expanded')==='true'){
+            setMenuOpen(false);
+            menuToggle.focus();
+        }
+    });
+    window.matchMedia('(min-width: 651px)').addEventListener('change',event=>{
+        if(event.matches)setMenuOpen(false);
+    });
+}
 if(footer){
     footer.className='site-footer';
     footer.innerHTML=`<div class="footer-inner" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="footer-col" style="overflow-wrap:anywhere"><h4>Get In Touch</h4><p><strong>Address:</strong> 111, Block 5, Shah Faisal Colony, Karachi</p><p><strong>Email:</strong> rinqsysupport@gmail.com</p><p><strong>Phone:</strong> +92 332 2958298</p></div><div class="footer-col"><h4>Information</h4><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="policies/terms.html">Terms &amp; Conditions</a><a href="policies/privacy-policy.html">Privacy Policy</a><a href="policies/return-policy.html">Refund &amp; Exchange</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Rinqsy Jewellery. All rights reserved.</span><span>Elegance in Every Detail</span></div>`;
